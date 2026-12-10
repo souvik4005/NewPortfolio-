@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souvik Mandal — Supply Chain & Data Analytics Portfolio</title>
+<meta name="description" content="Souvik Mandal — Supply Chain & Operations Analyst | Data Analytics. B.Tech CSE at Sister Nivedita University.">
+<meta name="theme-color" content="#F2EEE5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- React & Babel CDNs -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+    :root {
+        --paper: #F2EEE5;
+        --paper-2: #E8E2D3;
+        --card: #FAF8F3;
+        --ink: #1C1B18;
+        --ink-2: #2B2A26;
+        --muted: #5F5A50;
+        --rule: rgba(28, 27, 24, 0.16);
+        --accent: #C2481B;
+        --accent-ink: #A63D16;
+        --accent-soft: rgba(194, 72, 27, 0.10);
+        --ok: #3F5B45;
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    ::selection { background: var(--accent); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Paper grain */
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.38; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--accent); z-index: 1100; transform-origin: 0 50%; transform: scaleX(0); }
+
+    /* Layout */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+    .mono { font-family: var(--font-mono); }
+    .section { padding: 96px 0; position: relative; }
+    .section-grid { display: grid; grid-template-columns: 200px 1fr; gap: 56px; border-top: 1px solid var(--ink); padding-top: 28px; }
+    .sec-label { position: sticky; top: 96px; align-self: start; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .sec-label .num { font-family: var(--font-display); font-style: italic; font-size: 44px; line-height: 1; letter-spacing: -0.02em; text-transform: none; color: var(--accent); }
+    .sec-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 20px; font-variation-settings: 'opsz' 144; }
+    .sec-title em { font-style: italic; color: var(--accent); }
+    .sec-lead { color: var(--muted); font-size: 18px; max-width: 640px; margin-bottom: 48px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; transition: background 0.25s, color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s; }
+    .btn svg { transition: transform 0.3s var(--ease); }
+    .btn:hover svg { transform: translate(2px, -2px); }
+    .btn-ink { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--accent); }
+    .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent); }
+    .btn-ink:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--accent); }
+    .btn-line { border: 1px solid var(--ink); color: var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--paper); }
+    .btn-sm { padding: 9px 14px; font-size: 12px; }
+
+    /* Navbar */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: background 0.3s, border-color 0.3s; border-bottom: 1px solid transparent; }
+    .navbar.scrolled { background: rgba(242, 238, 229, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom-color: var(--rule); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 32px; max-width: 1240px; margin: 0 auto; }
+    .logo { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 8px; }
+    .logo small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); position: relative; padding: 4px 0; transition: color 0.2s; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform 0.3s var(--ease); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .menu-btn { display: none; width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 2px; align-items: center; justify-content: center; }
+    .mobile-menu { display: none; }
+    @media (max-width: 1000px) {
+        .nav-links { display: none; }
+        .menu-btn { display: inline-flex; }
+        .mobile-menu.open { display: flex; flex-direction: column; padding: 8px 32px 24px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+        .mobile-menu a { font-family: var(--font-display); font-size: 26px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    }
+
+    /* Hero */
+    .hero { padding: 120px 0 64px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--ink); margin-bottom: 48px; }
+    .hero-meta .status { color: var(--ink); display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); position: relative; }
+    .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: ping 2s var(--ease) infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.8); opacity: 0; } }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 64px; align-items: end; }
+    .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(46px, 7.4vw, 108px); line-height: 0.96; letter-spacing: -0.035em; margin-bottom: 32px; font-variation-settings: 'opsz' 144; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-role { font-family: var(--font-mono); font-size: 15px; margin-bottom: 20px; min-height: 24px; color: var(--ink); }
+    .hero-role .prompt { color: var(--muted); }
+    .caret { display: inline-block; width: 9px; height: 1.05em; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .photo { position: relative; justify-self: end; width: 100%; max-width: 340px; }
+    .photo-frame { aspect-ratio: 4 / 5; background: var(--paper-2); border: 1px solid var(--ink); padding: 10px; }
+    .photo-frame img, .photo-fallback { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.2) contrast(1.03); }
+    .photo-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-style: italic; font-size: 96px; color: var(--accent); background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(28,27,24,0.05) 10px 11px); }
+    .ship-tag { position: absolute; left: -56px; bottom: -28px; background: var(--card); border: 1px solid var(--ink); padding: 14px 16px 12px; width: 230px; transform: rotate(-3deg); box-shadow: 6px 6px 0 rgba(28,27,24,0.12); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ship-tag .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--rule); }
+    .ship-tag .row span:first-child { color: var(--muted); }
+    .ship-tag .to { font-family: var(--font-display); font-size: 20px; text-transform: none; letter-spacing: -0.01em; margin: 2px 0 6px; }
+    .barcode { height: 28px; margin-top: 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 88px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .stat { padding: 22px 24px 20px 0; }
+    .stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+    .stat .v { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
+    .stat .l { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    /* Page load */
+    .rise { opacity: 0; transform: translateY(24px); animation: rise 0.9s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* Intro */
+    .intro-text { columns: 2; column-gap: 48px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .intro-text p { margin-bottom: 18px; break-inside: avoid-column; }
+    .intro-text p:first-child { font-size: 19px; color: var(--ink); line-height: 1.6; }
+    .intro-text p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 78px; line-height: 0.82; padding: 6px 10px 0 0; color: var(--accent); }
+    .intro-text strong { color: var(--ink); font-weight: 600; }
+    .contact-ledger { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; border-top: 1px solid var(--ink); }
+    .contact-item { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 18px 18px 18px 0; border-bottom: 1px solid var(--rule); position: relative; width: 100%; transition: background 0.2s; }
+    .contact-ledger > * + * { border-left: 1px solid var(--rule); }
+    .contact-ledger > * + * .contact-item { padding-left: 18px; }
+    .contact-item:hover { background: var(--accent-soft); }
+    .contact-item .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .contact-item .label .act { color: var(--accent-ink); }
+    .contact-item .value { font-size: 15px; font-weight: 500; word-break: break-all; }
+    .toast { position: absolute; top: 10px; right: 10px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 2px; }
+
+    /* Achievements */
+    .ach-grid { display: grid; grid-template-columns: 0.9fr 1.3fr 0.9fr; gap: 40px; }
+    .ach-col h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 4px; display: flex; gap: 10px; }
+    .ach-col h4 span { color: var(--accent); }
+    .ach-col li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.5; }
+    .cert-name { font-family: var(--font-display); font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+    .cert-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; align-self: flex-start; }
+    .tag.done { color: var(--ok); }
+    .tag.wip { color: var(--accent-ink); }
+
+    /* Experience (dark band) */
+    .band { background: var(--ink); color: var(--paper); }
+    .band .section-grid { border-top-color: rgba(242,238,229,0.5); }
+    .band .sec-label, .band .muted { color: rgba(242,238,229,0.6); }
+    .exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+    .exp-head h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.025em; }
+    .exp-company { font-family: var(--font-mono); font-size: 13px; color: rgba(242,238,229,0.65); margin-top: 10px; }
+    .stamp { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #E9774A; border: 1.5px solid #E9774A; padding: 8px 14px; transform: rotate(-4deg); border-radius: 3px; outline: 1px solid rgba(233,119,74,0.35); outline-offset: 3px; }
+    .exp-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-bottom: 36px; counter-reset: exp; }
+    .exp-list li { counter-increment: exp; padding: 18px 0 18px 44px; border-top: 1px solid rgba(242,238,229,0.18); position: relative; color: rgba(242,238,229,0.75); }
+    .exp-list li::before { content: counter(exp, decimal-leading-zero); position: absolute; left: 0; top: 20px; font-family: var(--font-mono); font-size: 12px; color: #E9774A; }
+    .exp-list strong { color: var(--paper); font-weight: 600; }
+    .band .btn-line { border-color: var(--paper); color: var(--paper); }
+    .band .btn-line:hover { background: var(--paper); color: var(--ink); }
+
+    /* Projects */
+    .proj { display: grid; grid-template-columns: 88px 1fr 1.15fr; gap: 32px; padding: 34px 20px 34px 0; border-top: 1px solid var(--rule); transition: background 0.3s, padding 0.4s var(--ease); }
+    .proj:last-child { border-bottom: 1px solid var(--rule); }
+    .proj:hover { background: var(--card); padding-left: 20px; }
+    .proj-num { font-family: var(--font-display); font-style: italic; font-size: 44px; line-height: 1; color: var(--muted); transition: color 0.3s; }
+    .proj:hover .proj-num { color: var(--accent); }
+    .proj h3 { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-2); background: var(--paper); transition: border-color 0.2s, color 0.2s; }
+    .chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .proj ul { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .proj li { font-size: 15px; color: var(--muted); padding-left: 18px; position: relative; line-height: 1.55; }
+    .proj li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: var(--accent); }
+    .link-arrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .link-arrow svg { transition: transform 0.3s var(--ease); }
+    .link-arrow:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .link-arrow:hover svg { transform: translate(3px, -3px); }
+
+    /* Skills */
+    .meters { margin-bottom: 56px; }
+    .meter { display: grid; grid-template-columns: 260px 1fr 56px; gap: 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .meter:first-child { border-top: 1px solid var(--ink); }
+    .meter-name { font-weight: 500; }
+    .meter-val { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+    .meter-track { height: 10px; position: relative; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 10%); border-left: 1px solid var(--ink); }
+    .meter-fill { position: absolute; inset: 2px auto 2px 0; width: var(--w); background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s var(--ease); }
+    .meter-fill::after { content: ''; position: absolute; right: -1px; top: -4px; bottom: -4px; width: 3px; background: var(--accent); }
+    .reveal.active .meter-fill { transform: scaleX(1); }
+    .skill-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; }
+    .skill-cat h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+    .skill-cat h3 span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    /* Roles */
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); }
+    .role { padding: 22px 22px 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transition: background 0.25s; }
+    .role:hover { background: var(--card); }
+    .role-id { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 8px; transition: color 0.2s; }
+    .role:hover .role-id { color: var(--accent); }
+    .role h4 { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 14px; }
+    .role li { font-size: 13.5px; color: var(--muted); padding: 3px 0 3px 14px; position: relative; line-height: 1.45; }
+    .role li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+
+    /* Education */
+    .edu-row { display: grid; grid-template-columns: 200px 1.2fr 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .edu-row:first-child { border-top: 1px solid var(--ink); }
+    .edu-period { font-family: var(--font-mono); font-size: 13px; color: var(--accent-ink); }
+    .edu-row h4 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; }
+    .edu-row .inst { color: var(--muted); font-size: 15px; }
+
+    /* Footer */
+    .footer { background: var(--paper-2); padding: 96px 0 32px; border-top: 1px solid var(--ink); position: relative; z-index: 2; }
+    .footer-cta { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 9vw, 132px); line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 36px; }
+    .footer-cta em { font-style: italic; color: var(--accent); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-bottom: 72px; }
+    .footer-links a { font-size: 18px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .footer-links a:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .footer-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .reveal.active { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+        .section-grid { grid-template-columns: 1fr; gap: 24px; }
+        .sec-label { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
+        .sec-label .num { font-size: 32px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 72px; }
+        .photo { justify-self: start; max-width: 300px; margin-left: 56px; }
+        .ach-grid { grid-template-columns: 1fr; gap: 40px; }
+        .skill-cats { grid-template-columns: 1fr 1fr; }
+        .proj { grid-template-columns: 64px 1fr; }
+        .proj > :last-child { grid-column: 2; }
+    }
+    @media (max-width: 720px) {
+        .container, .nav-inner { padding-left: 20px; padding-right: 20px; }
+        .section { padding: 72px 0; }
+        .hero { padding-top: 104px; }
+        .hero-meta .status { margin-left: 0; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+        .intro-text { columns: 1; }
+        .contact-ledger { grid-template-columns: 1fr 1fr; }
+        .contact-ledger > *:nth-child(3) { border-left: 0; }
+        .contact-ledger > *:nth-child(3) .contact-item { padding-left: 0; }
+        .exp-list { grid-template-columns: 1fr; }
+        .proj { grid-template-columns: 1fr; gap: 16px; }
+        .proj > :last-child { grid-column: auto; }
+        .proj-num { font-size: 32px; }
+        .meter { grid-template-columns: 1fr 48px; gap: 8px 16px; }
+        .meter-track { grid-column: 1 / -1; grid-row: 2; }
+        .skill-cats { grid-template-columns: 1fr; }
+        .edu-row { grid-template-columns: 1fr; gap: 6px; }
+        .logo small { display: none; }
+        .nav-right .btn { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        .rise, .reveal { opacity: 1; transform: none; }
+    }
+</style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- DATA ---
+        const skillsData = [
+            { category: "Analytics & Tools", items: ["SQL (PostgreSQL, MySQL)", "Power BI (DAX, Power Query)", "Advanced Excel", "Python (Pandas, NumPy)", "IBM Cognos", "SAP S/4HANA (Basics)"] },
+            { category: "Statistics & Data", items: ["Hypothesis Testing", "A/B Testing", "Descriptive Statistics", "EDA", "Data Cleaning", "Data Transformation"] },
+            { category: "Procurement", items: ["Procure-to-Pay (P2P)", "PR/PO/GRN", "Three-Way Matching", "Supplier Scorecards", "Spend Analysis", "Cost Savings Analysis", "RFQ/RFP"] },
+            { category: "Inventory & Planning", items: ["ABC/XYZ Analysis", "Reorder Point (ROP)", "Safety Stock", "Stock Turnover", "MRP", "BOM", "S&OP", "Demand Forecasting"] },
+            { category: "Logistics & Ops KPIs", items: ["OTIF & OTD", "Fill Rate", "Lead Time", "Stockout Analysis", "SLA/TAT Tracking", "Exception Management", "Last-Mile Delivery", "Inbound/Outbound Logistics"] },
+            { category: "Reporting & Process", items: ["MIS Reporting", "KPI Dashboards", "Root Cause Analysis", "Six Sigma (Yellow Belt)", "Lean", "Process Monitoring"] }
+        ];
+
+        const projectsData = [
+            {
+                title: "Procure-to-Pay (P2P) Analytics Dashboard",
+                tech: ["Power BI", "SQL", "DAX", "Star Schema"],
+                link: "https://github.com/souvik4005/Procure-To-Pay-Analytics-Power-bi",
+                points: [
+                    "Analyzed $944.3M supplier spend, 10.3M units and 2,074 POs, and found a 98.4% supplier concentration risk.",
+                    "Identified a 25.9K-unit receipt gap through PO exception tracking.",
+                    "Analyzed 227 stock items using Star Schema and DAX, and found that 9 high-frequency items drove most purchasing."
+                ]
+            },
+            {
+                title: "Inventory & Supply Chain Analysis Dashboard",
+                tech: ["Power BI", "SQL", "Excel", "DAX"],
+                link: "https://github.com/souvik4005/Inventory-Supply-Chain-Analysis-Dashboard-",
+                points: [
+                    "Evaluated 800+ SKUs with ABC analysis and reorder points, and flagged 35 high stockout-risk SKUs.",
+                    "Built dashboards tracking supplier reliability and delivery delays.",
+                    "Monitored inventory turnover and safety stock KPIs."
+                ]
+            },
+            {
+                title: "E-Commerce Delivery Analytics",
+                tech: ["Python", "Pandas", "NumPy", "Seaborn"],
+                link: "https://github.com/souvik4005/E-Commerce-Delivery-Analytics-Project",
+                points: [
+                    "Analyzed 100,000+ orders across Swiggy Instamart, Blinkit and JioMart to find delivery delays and refund trends.",
+                    "Cleaned invalid timestamps using Python functions to improve delivery delay calculations.",
+                    "Found the top revenue categories and the link between delivery delays and customer ratings."
+                ]
+            },
+            {
+                title: "Netflix Movies Data Analysis",
+                tech: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                link: "https://github.com/souvik4005",
+                points: [
+                    "Analyzed a dataset of 9,000+ Netflix titles using Python to identify trends in genres, ratings, and content release patterns.",
+                    "Performed data cleaning, exploratory data analysis (EDA), and visualization using Pandas, NumPy, Matplotlib, and Seaborn.",
+                    "Generated insights on top-performing genres and content trends to support data-driven decision-making and content strategy."
+                ]
+            },
+            {
+                title: "Credit Card Fraud Risk Analysis",
+                tech: ["SQL", "Power BI", "Excel"],
+                link: "https://github.com/souvik4005",
+                points: [
+                    "Used SQL (joins, filters, aggregations) to monitor transaction data and flag anomalies, similar to exception-based monitoring.",
+                    "Built an interactive Power BI dashboard tracking risk KPIs and trends for quick issue identification.",
+                    "Flagged approximately 3.2% of transactions as high-risk through root-cause and exception analysis."
+                ]
+            }
+        ];
+
+        const rolesData = [
+            { title: "Graduate Engineer Trainee (GET)", skills: ["C, C++, Python", "OOPs, DSA", "DBMS, SQL", "Operating Systems", "Computer Networks", "Problem Solving", "Technical Documentation"] },
+            { title: "Management Trainee – Operations", skills: ["Operations Management", "Process Improvement", "KPI Monitoring", "MIS Reporting", "Advanced Excel, Power BI", "Root Cause Analysis", "Team Coordination"] },
+            { title: "Supply Chain Management Trainee", skills: ["SC Fundamentals", "Inventory Management", "Procurement Fundamentals", "Logistics Management", "Demand Forecasting", "MRP", "Supplier Coordination", "OTIF & OTD"] },
+            { title: "Supply Chain Analyst", skills: ["SC Analytics", "SQL, Power BI & DAX", "Advanced Excel", "Inventory Analysis", "Demand Forecasting", "Lead Time Analysis", "Supplier Performance", "KPI Dashboards"] },
+            { title: "Junior Supply Chain Analyst", skills: ["Data Cleaning & EDA", "SQL Queries", "Power BI Dashboards", "Excel Reporting", "Inventory Tracking", "Order Fulfilment Analysis", "Delivery Performance", "Exception Reporting"] },
+            { title: "Procurement Analyst", skills: ["Procure-to-Pay (P2P)", "Spend Analysis", "Supplier Performance", "Purchase Order Analysis", "PR, PO & GRN", "Three-Way Matching", "SQL, Power BI, Excel", "Cost Analysis"] },
+            { title: "Procurement Executive", skills: ["PR Management", "PO Processing", "Vendor Coordination", "Supplier Evaluation", "RFQ & RFP", "Quotation Comparison", "Procurement Documentation", "SAP S/4HANA Basics"] },
+            { title: "Purchase Executive", skills: ["Purchasing & Sourcing", "Vendor Management", "PO Tracking", "Material Procurement", "Quotation Analysis", "Supplier Follow-up", "Invoice & GRN", "Inventory Coordination"] },
+            { title: "Inventory Analyst", skills: ["Inventory Analysis", "ABC & XYZ Analysis", "Reorder Point (ROP)", "Safety Stock Calculation", "Stock Turnover", "Inventory Aging", "Stockout Risk", "SQL & Power BI"] },
+            { title: "Inventory Control Executive", skills: ["Inventory Control", "Stock Reconciliation", "Cycle Counting", "Physical Stock Verification", "Stock Movement Tracking", "SKU Management", "Replenishment Monitoring"] },
+            { title: "Warehouse Operations Executive", skills: ["Warehouse Operations", "Inbound & Outbound", "Goods Receipt & Dispatch", "Order Picking & Packing", "Inventory Tracking", "Warehouse Documentation", "Shipment Coordination"] },
+            { title: "Assistant Warehouse Manager", skills: ["Warehouse Management", "Inventory Control", "Workforce Coordination", "Shift Planning", "Order Fulfilment", "KPI Monitoring", "Productivity Improvement"] },
+            { title: "Logistics Executive", skills: ["Inbound & Outbound Logistics", "Shipment Tracking", "Dispatch Coordination", "Transportation Management", "Last-Mile Delivery", "Route Monitoring", "SLA/TAT Monitoring"] },
+            { title: "Assistant Manager – Operations", skills: ["Operations Management", "Process Optimization", "Team Coordination", "KPI & SLA Monitoring", "Root Cause Analysis", "Lean & Six Sigma", "Performance Reporting"] },
+            { title: "Operations Analyst", skills: ["Operations Analytics", "SQL, Python, Power BI", "Advanced Excel", "Data Cleaning & EDA", "KPI & MIS Reporting", "Process Monitoring", "Trend Analysis", "Root Cause Analysis"] }
+        ];
+
+        const educationData = [
+            { degree: "B.Tech — Computer Science & Engineering", institution: "Sister Nivedita University, Kolkata, West Bengal", period: "2023 – Expected 2027" },
+            { degree: "Higher Secondary (Class XII)", institution: "Jhargram Banitirtha High School (WBCHSE)", period: "2022 – 2023" },
+            { degree: "Secondary (Class X)", institution: "Jhargram Banitirtha High School (WBBSE)", period: "2020 – 2021" }
+        ];
+
+        const certificationsData = [
+            { name: "SAP S/4HANA: Sourcing & Procurement", issuer: "SAP Learning", status: "In Progress (2026)" },
+            { name: "Six Sigma Yellow Belt", issuer: "6sigmastudy", status: "Completed (2026)" },
+            { name: "IBM Data Analyst Professional Certificate", issuer: "Coursera", status: "Completed (2025–26)" },
+            { name: "Tata GenAI Powered Data Analytics", issuer: "Forage Virtual Experience", status: "Completed (2026)" },
+            { name: "McKinsey.org Forward Program", issuer: "McKinsey", status: "Completed (2026)" },
+            { name: "Data Visualisation & Dashboards", issuer: "IBM", status: "Completed (2026)" }
+        ];
+
+        // --- COMPONENTS ---
+
+        const ArrowIcon = ({ size = 14 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        );
+        const DownloadIcon = ({ size = 16 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        );
+
+        const pad = (n) => String(n).padStart(2, '0');
+
+        function ScrollProgress() {
+            useEffect(() => {
+                const bar = document.getElementById('scroll-progress');
+                const onScroll = () => {
+                    const total = document.documentElement.scrollHeight - window.innerHeight;
+                    bar.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`;
+                };
+                onScroll();
+                window.addEventListener('scroll', onScroll, { passive: true });
+                return () => window.removeEventListener('scroll', onScroll);
+            }, []);
+            return null;
+        }
+
+        function useInView(ref, threshold = 0.12) {
+            const [visible, setVisible] = useState(false);
+            useEffect(() => {
+                const el = ref.current;
+                if (!el) return;
+                const observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+                }, { threshold });
+                observer.observe(el);
+                return () => observer.disconnect();
+            }, [ref, threshold]);
+            return visible;
+        }
+
+        function Reveal({ children, delay = 0 }) {
+            const ref = useRef(null);
+            const visible = useInView(ref);
+            return (
+                <div ref={ref} className={`reveal ${visible ? 'active' : ''}`} style={{ transitionDelay: `${delay}s` }}>
+                    {children}
+                </div>
+            );
+        }
+
+        function Section({ id, num, label, className = '', children }) {
+            return (
+                <section id={id} className={`section ${className}`}>
+                    <div className="container">
+                        <div className="section-grid">
+                            <div className="sec-label"><span className="num">{num}</span><span>{label}</span></div>
+                            <div>{children}</div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        function CopyItem({ text, label, value }) {
+            const [copied, setCopied] = useState(false);
+            const handleCopy = async () => {
+                try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch (e) {}
+            };
+            return (
+                <div>
+                    <button type="button" className="contact-item" onClick={handleCopy} title="Click to copy">
+                        <span className="label">{label}<span className="act">Copy</span></span>
+                        <span className="value">{value}</span>
+                        {copied && <span className="toast" role="status">Copied</span>}
+                    </button>
+                </div>
+            );
+        }
+
+        function LinkItem({ href, label, value }) {
+            return (
+                <div>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="contact-item">
+                        <span className="label">{label}<span className="act"><ArrowIcon size={12} /></span></span>
+                        <span className="value">{value}</span>
+                    </a>
+                </div>
+            );
+        }
+
+        const navItems = [
+            ['#intro', 'Intro'], ['#achievements', 'Achievements'], ['#experience', 'Experience'],
+            ['#projects', 'Projects'], ['#skills', 'Skills'], ['#roles', 'Roles'], ['#education', 'Education']
+        ];
+
+        function Navbar() {
+            const [scrolled, setScrolled] = useState(false);
+            const [open, setOpen] = useState(false);
+            useEffect(() => {
+                const onScroll = () => setScrolled(window.scrollY > 20);
+                onScroll();
+                window.addEventListener('scroll', onScroll, { passive: true });
+                return () => window.removeEventListener('scroll', onScroll);
+            }, []);
+
+            return (
+                <nav className={`navbar ${scrolled || open ? 'scrolled' : ''}`}>
+                    <div className="nav-inner">
+                        <a href="#" className="logo">Souvik Mandal<small>/ Analyst</small></a>
+                        <div className="nav-links">
+                            {navItems.map(([href, name]) => <a key={href} href={href}>{name}</a>)}
+                        </div>
+                        <div className="nav-right">
+                            <a href="Souvik_Mandal_Resume.pdf" download className="btn btn-ink btn-sm">Resume <DownloadIcon size={14} /></a>
+                            <button type="button" className="menu-btn" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                    {open ? <path d="M6 6l12 12M18 6L6 18"/> : <path d="M4 8h16M4 16h16"/>}
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div className={`mobile-menu ${open ? 'open' : ''}`}>
+                        {navItems.map(([href, name]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}
+                        <a href="Souvik_Mandal_Resume.pdf" download onClick={() => setOpen(false)}>Resume</a>
+                    </div>
+                </nav>
+            );
+        }
+
+        const roles = ["Data Analyst", "Supply Chain Analyst", "Operations Analyst", "Procurement Analyst"];
+
+        function Hero() {
+            const [roleIndex, setRoleIndex] = useState(0);
+            const [text, setText] = useState("");
+            const [isDeleting, setIsDeleting] = useState(false);
+            const [imgFailed, setImgFailed] = useState(false);
+
+            useEffect(() => {
+                const currentRole = roles[roleIndex];
+                let delay = isDeleting ? 45 : 90;
+                if (!isDeleting && text === currentRole) delay = 1600;
+                const timer = setTimeout(() => {
+                    if (!isDeleting && text === currentRole) {
+                        setIsDeleting(true);
+                    } else if (isDeleting && text === "") {
+                        setIsDeleting(false);
+                        setRoleIndex((prev) => (prev + 1) % roles.length);
+                    } else {
+                        setText(currentRole.substring(0, text.length + (isDeleting ? -1 : 1)));
+                    }
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [text, isDeleting, roleIndex]);
+
+            const stats = [
+                { v: "$944.3M", l: "Supplier spend analyzed" },
+                { v: "50,000+", l: "Records validated" },
+                { v: "800+", l: "SKUs evaluated" },
+                { v: "100,000+", l: "Orders analyzed" }
+            ];
+
+            return (
+                <section className="hero">
+                    <div className="container">
+                        <div className="hero-meta rise" style={{ '--d': '0.05s' }}>
+                            <span>Portfolio — {new Date().getFullYear()}</span>
+                            <span>Kolkata, West Bengal, IN</span>
+                            <span>B.Tech CSE · Sister Nivedita University</span>
+                            <span className="status"><span className="dot"></span>Available for Opportunities</span>
+                        </div>
+                        <div className="hero-grid">
+                            <div>
+                                <h1 className="rise" style={{ '--d': '0.15s' }}>Turning data into <em>better business</em> decisions.</h1>
+                                <div className="hero-role rise" style={{ '--d': '0.3s' }} aria-live="off">
+                                    <span className="prompt">role › </span>{text}<span className="caret"></span>
+                                </div>
+                                <p className="rise" style={{ '--d': '0.4s' }}>Final-year B.Tech CSE student with experience in supply chain and procurement analytics. Built a Procure-to-Pay dashboard on $944.3M supplier spend and validated 50,000+ records during a data analytics internship.</p>
+                                <div className="hero-actions rise" style={{ '--d': '0.5s' }}>
+                                    <a href="#projects" className="btn btn-ink">View Projects <ArrowIcon /></a>
+                                    <a href="Souvik_Mandal_Resume.pdf" download className="btn btn-line"><DownloadIcon /> Download Resume</a>
+                                </div>
+                            </div>
+                            <figure className="photo rise" style={{ '--d': '0.35s' }}>
+                                <div className="photo-frame">
+                                    {imgFailed
+                                        ? <div className="photo-fallback" aria-label="Souvik Mandal">SM</div>
+                                        : <img src="profile.jpg" alt="Souvik Mandal" onError={() => setImgFailed(true)} />}
+                                </div>
+                                <figcaption className="ship-tag">
+                                    <div style={{ color: 'var(--muted)' }}>Ship to</div>
+                                    <div className="to">Souvik Mandal</div>
+                                    <div className="row"><span>Origin</span><span>Kolkata, IN</span></div>
+                                    <div className="row"><span>Grad</span><span>2027</span></div>
+                                    <div className="row"><span>Dept</span><span>SCM / Data</span></div>
+                                    <div className="barcode" aria-hidden="true"></div>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div className="stats rise" style={{ '--d': '0.65s' }}>
+                            {stats.map((s) => (
+                                <div key={s.l} className="stat"><div className="v">{s.v}</div><div className="l">{s.l}</div></div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        function Introduction() {
+            return (
+                <Section id="intro" num="01" label="About & Introduction">
+                    <Reveal>
+                        <h2 className="sec-title">Hello! I'm <em>Souvik Mandal.</em></h2>
+                        <div className="intro-text">
+                            <p>I am a final-year Bachelor of Technology (B.Tech) student in Computer Science and Engineering at <strong>Sister Nivedita University, Kolkata</strong>, with an expected graduation in 2027.</p>
+                            <p>I am an aspiring professional interested in the intersection of <strong>Technology, Data Analytics, Supply Chain Management, Procurement, Inventory Planning and Business Operations</strong>. My academic background in Computer Science, combined with practical exposure to data analytics and business-oriented projects, has helped me develop an analytical approach to understanding business problems, interpreting data and identifying opportunities for improvement.</p>
+                            <p>I have completed a three-month Data Analytics Internship at <strong>Egnition Labs</strong>, where I gained practical experience working with large transactional and operational datasets. During my internship, I worked on data cleaning and validation, SQL-based analysis, Excel reporting, KPI monitoring and Power BI dashboard development.</p>
+                            <p>Alongside my internship, I have developed several independent projects focused on <strong>Procurement Analytics, Procure-to-Pay (P2P), Inventory Management, Supply Chain Performance and E-Commerce Delivery Analytics</strong>. Through these projects, I have explored supplier spend analysis, purchase order tracking, inventory performance, reorder points, stockout risk, delivery delays and operational KPIs.</p>
+                            <p>My technical skill set includes <strong>SQL (PostgreSQL and MySQL), Python, Power BI, DAX, Power Query and Advanced Excel</strong>. I also have knowledge of Python libraries such as Pandas, NumPy, Matplotlib and Seaborn. I am also a <strong>Six Sigma Yellow Belt certified professional</strong> and currently pursuing SAP S/4HANA Sourcing and Procurement training.</p>
+                        </div>
+                        <div className="contact-ledger">
+                            <CopyItem text="mandalsouvik0404@gmail.com" label="Email" value="mandalsouvik0404@gmail.com" />
+                            <CopyItem text="+917001331587" label="Phone" value="+91-7001331587" />
+                            <LinkItem href="https://linkedin.com/in/souvikmandal12345" label="LinkedIn" value="souvikmandal12345" />
+                            <LinkItem href="https://github.com/souvik4005" label="GitHub" value="souvik4005" />
+                        </div>
+                    </Reveal>
+                </Section>
+            );
+        }
+
+        function Achievements() {
+            return (
+                <Section id="achievements" num="02" label="Achievements & Recognition">
+                    <Reveal>
+                        <h2 className="sec-title">Scholarships, certifications <em>&amp; leadership.</em></h2>
+                    </Reveal>
+                    <div className="ach-grid">
+                        <Reveal delay={0.05}>
+                            <div className="ach-col">
+                                <h4><span>A/01</span>Scholarships & Academics</h4>
+                                <ul>
+                                    <li>Full Tuition Fee Waiver Scholarship – Sister Nivedita University, based on WBJEE rank.</li>
+                                    <li>Swami Vivekananda Merit-cum-Means (SVMCM) Scholarship – Government of West Bengal.</li>
+                                </ul>
+                            </div>
+                        </Reveal>
+                        <Reveal delay={0.12}>
+                            <div className="ach-col">
+                                <h4><span>A/02</span>Professional Certifications</h4>
+                                <ul>
+                                    {certificationsData.map((cert, idx) => (
+                                        <li key={idx}>
+                                            <div className="cert-name">{cert.name}</div>
+                                            <div className="cert-meta">
+                                                <span>{cert.issuer}</span>
+                                                <span className={`tag ${cert.status.startsWith('In Progress') ? 'wip' : 'done'}`}>{cert.status}</span>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </Reveal>
+                        <Reveal delay={0.19}>
+                            <div className="ach-col">
+                                <h4><span>A/03</span>Leadership & Extracurriculars</h4>
+                                <ul>
+                                    <li>Member – Google Developer Student Clubs (GDSC), SNU.</li>
+                                    <li>Member – GeeksforGeeks SNU Chapter.</li>
+                                    <li>Active Participant – SKEPSIS Programming Club.</li>
+                                </ul>
+                            </div>
+                        </Reveal>
+                    </div>
+                </Section>
+            );
+        }
+
+        function Experience() {
+            return (
+                <Section id="experience" num="03" label="Professional Experience" className="band">
+                    <Reveal>
+                        <div className="exp-head">
+                            <div>
+                                <h3>Data Analytics Intern</h3>
+                                <div className="exp-company">Emerging Consulting Partners Pvt. Ltd. (Egnition Labs) · Kolkata, WB (Hybrid)</div>
+                            </div>
+                            <div className="stamp">Jun 2026 – Aug 2026</div>
+                        </div>
+                        <ul className="exp-list">
+                            <li>Improved accuracy across <strong>50,000+ records</strong> by removing 2,000 duplicate or mismatched entries using Excel and SQL.</li>
+                            <li>Reduced MIS reporting time by <strong>30%</strong> using Excel templates, XLOOKUP and Pivot Tables.</li>
+                            <li>Analyzed SLA compliance and turnaround time using SQL queries.</li>
+                            <li>Built <strong>3 Power BI dashboards</strong> using Power Query and DAX to track performance and trends.</li>
+                        </ul>
+                        <a href="SouvikMandal_InternshipCertificate_EGLABS.pdf" download className="btn btn-line btn-sm"><DownloadIcon size={14} /> Download Certificate (PDF)</a>
+                    </Reveal>
+                </Section>
+            );
+        }
+
+        function Projects() {
+            return (
+                <Section id="projects" num="04" label="Projects">
+                    <Reveal>
+                        <h2 className="sec-title">Selected <em>work.</em></h2>
+                        <p className="sec-lead">Practical builds spanning data analytics, business intelligence, and supply chain operations.</p>
+                    </Reveal>
+                    <div>
+                        {projectsData.map((proj, idx) => (
+                            <Reveal key={idx} delay={0.04}>
+                                <article className="proj">
+                                    <div className="proj-num">{pad(idx + 1)}</div>
+                                    <div>
+                                        <h3>{proj.title}</h3>
+                                        <div className="chips">{proj.tech.map((t, i) => <span key={i} className="chip">{t}</span>)}</div>
+                                    </div>
+                                    <div>
+                                        <ul>{proj.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                                        <a href={proj.link} target="_blank" rel="noopener noreferrer" className="link-arrow">View on GitHub <ArrowIcon size={12} /></a>
+                                    </div>
+                                </article>
+                            </Reveal>
+                        ))}
+                    </div>
+                </Section>
+            );
+        }
+
+        function Skills() {
+            const topSkills = [
+                { name: "SQL & Databases", level: 90 },
+                { name: "Power BI (DAX, Power Query)", level: 85 },
+                { name: "Advanced Excel", level: 92 },
+                { name: "Python (Pandas, NumPy)", level: 80 },
+            ];
+
+            return (
+                <Section id="skills" num="05" label="Technical & Functional Skills">
+                    <Reveal>
+                        <h2 className="sec-title">A comprehensive <em>toolkit.</em></h2>
+                    </Reveal>
+                    <Reveal>
+                        <div className="meters">
+                            {topSkills.map((skill) => (
+                                <div key={skill.name} className="meter">
+                                    <span className="meter-name">{skill.name}</span>
+                                    <div className="meter-track" role="img" aria-label={`${skill.name}: ${skill.level}%`}>
+                                        <div className="meter-fill" style={{ '--w': `${skill.level}%` }}></div>
+                                    </div>
+                                    <span className="meter-val">{skill.level}%</span>
+                                </div>
+                            ))}
+                        </div>
+                    </Reveal>
+                    <div className="skill-cats">
+                        {skillsData.map((cat, idx) => (
+                            <Reveal key={idx} delay={(idx % 3) * 0.07}>
+                                <div className="skill-cat">
+                                    <h3>{cat.category}<span>{pad(cat.items.length)}</span></h3>
+                                    <div className="chips">{cat.items.map((skill, i) => <span key={i} className="chip">{skill}</span>)}</div>
+                                </div>
+                            </Reveal>
+                        ))}
+                    </div>
+                </Section>
+            );
+        }
+
+        function TargetRoles() {
+            return (
+                <Section id="roles" num="06" label="Target Roles & Specific Skills">
+                    <Reveal>
+                        <h2 className="sec-title">Where I can <em>add value.</em></h2>
+                        <p className="sec-lead">I am targeting roles across Engineering, Operations, Supply Chain, Procurement, Inventory, Warehouse, and Logistics. Each role leverages my specific technical and functional skill set.</p>
+                    </Reveal>
+                    <Reveal>
+                        <div className="roles-grid">
+                            {rolesData.map((role, idx) => (
+                                <div key={idx} className="role">
+                                    <div className="role-id">R-{pad(idx + 1)}</div>
+                                    <h4>{role.title}</h4>
+                                    <ul>{role.skills.map((skill, i) => <li key={i}>{skill}</li>)}</ul>
+                                </div>
+                            ))}
+                        </div>
+                    </Reveal>
+                </Section>
+            );
+        }
+
+        function Education() {
+            return (
+                <Section id="education" num="07" label="Education">
+                    <Reveal>
+                        <h2 className="sec-title">Academic <em>timeline.</em></h2>
+                        <div>
+                            {educationData.map((edu, idx) => (
+                                <div key={idx} className="edu-row">
+                                    <div className="edu-period">{edu.period}</div>
+                                    <h4>{edu.degree}</h4>
+                                    <div className="inst">{edu.institution}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </Reveal>
+                </Section>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer className="footer">
+                    <div className="container">
+                        <Reveal>
+                            <h2 className="footer-cta">Let's <em>talk.</em></h2>
+                            <div className="footer-links">
+                                <a href="mailto:mandalsouvik0404@gmail.com">mandalsouvik0404@gmail.com</a>
+                                <a href="https://linkedin.com/in/souvikmandal12345" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                                <a href="https://github.com/souvik4005" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="Souvik_Mandal_Resume.pdf" download>Resume (PDF)</a>
+                            </div>
+                        </Reveal>
+                        <div className="footer-base">
+                            <span>© {new Date().getFullYear()} Souvik Mandal. Built with React. All rights reserved.</span>
+                            <a href="#">Back to top ↑</a>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <ScrollProgress />
+                    <Navbar />
+                    <main>
+                        <Hero />
+                        <Introduction />
+                        <Achievements />
+                        <Experience />
+                        <Projects />
+                        <Skills />
+                        <TargetRoles />
+                        <Education />
+                    </main>
+                    <Footer />
+                </>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b1aa2bbec33a764a3ccaa4a" data-netlify-site-id="0e7b7b32-99ff-4baf-be51-e40f8ba97c1e" data-agent-runner-id="6b1aa15e470498569d8274bc"></script>
+<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="0e7b7b32-99ff-4baf-be51-e40f8ba97c1e" data-app-host="app.netlify.com"></script>
